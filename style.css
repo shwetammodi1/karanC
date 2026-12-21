@@ -168,7 +168,7 @@ cite{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:.9re
 .gen.hl{background:var(--grad);border:0;color:var(--green)}
 .gen.hl b{color:var(--green)}
 .gen.hl p{color:#2b2b2b}
-.section.dark.photo-bg{background:linear-gradient(rgba(6,23,15,.9),rgba(12,42,32,.93)),url(images/farmer.jpg) center/cover fixed}
+.section.dark.photo-bg{background:linear-gradient(rgba(6,23,15,.9),rgba(12,42,32,.93)),url(images/golden-harvest.jpg) center/cover fixed}
 
 /* ===== article cards ===== */
 .card{background:#fff;border-radius:var(--r);overflow:hidden;transition:.35s;box-shadow:0 10px 30px rgba(12,42,32,.06);display:flex;flex-direction:column}
