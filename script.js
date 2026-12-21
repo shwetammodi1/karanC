@@ -1,0 +1,114 @@
+/* Shared header + footer (one place to edit for every page) */
+const page = document.body.dataset.page || '';
+const links = [
+  ['index.html', 'Home', 'home'],
+  ['about.html', 'About', 'about'],
+  ['ventures.html', 'Ventures', 'ventures'],
+  ['journey.html', 'Journey', 'journey'],
+  ['vision.html', 'Vision', 'vision'],
+  ['forums.html', 'Forums', 'forums'],
+  ['gallery.html', 'Gallery', 'gallery'],
+  ['media.html', 'Media', 'media'],
+];
+const navHTML = links.map(([h, t, k]) => `<a href="${h}" class="${k === page ? 'active' : ''}">${t}</a>`).join('');
+
+document.body.insertAdjacentHTML('afterbegin', `
+<header class="header" id="header">
+  <div class="topbar"><div class="container"><span>Dubai · London · India</span><span>Entrepreneur · Business Builder · Basmati Visionary</span></div></div>
+  <div class="container nav">
+    <a href="index.html" class="brand" aria-label="Home"><span class="mono">KC</span><span>Karan A. Chanana<small>Portfolio</small></span></a>
+    <nav class="menu" id="menu">${navHTML}<a href="contact.html" class="btn btn-sm">Get in touch</a></nav>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>`);
+
+document.body.insertAdjacentHTML('beforeend', `
+<footer class="footer">
+  <div class="container f-grid">
+    <div>
+      <a href="index.html" class="brand"><span class="mono">KC</span><span>Karan A. Chanana<small>Portfolio</small></span></a>
+      <p class="f-note">Fourth-generation business leader building global food brands rooted in Indian heritage.</p>
+      <div class="social"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="X">X</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="YouTube">yt</a></div>
+    </div>
+    <div><h5>Explore</h5><a href="about.html">About</a><a href="ventures.html">Ventures</a><a href="journey.html">Journey</a><a href="vision.html">Vision</a></div>
+    <div><h5>Discover</h5><a href="gallery.html">Gallery</a><a href="media.html">Media</a><a href="forums.html">Global Forums</a><a href="contact.html">Contact</a></div>
+    <div><h5>Stay updated</h5><p class="f-note" style="margin:0 0 .6rem">Occasional notes on business, food and growth.</p>
+      <form class="news-form" onsubmit="event.preventDefault();this.innerHTML='<span style=\\'padding:.8rem 1.1rem;color:#f1cf7a\\'>Thank you for subscribing.</span>'"><input type="email" placeholder="Your email" required><button>Join</button></form></div>
+  </div>
+  <div class="container f-bottom">
+    <span>© ${new Date().getFullYear()} Karan A. Chanana. All rights reserved.</span>
+    <span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="credits.html">Photo credits</a></span></div>
+</footer>
+<a href="#" class="totop" id="totop" aria-label="Back to top">↑</a>
+<div class="lightbox" id="lightbox"><button aria-label="Close">×</button><img alt=""></div>`);
+
+/* Sticky header + back-to-top */
+const header = document.getElementById('header'), totop = document.getElementById('totop');
+const onScroll = () => { header.classList.toggle('solid', scrollY > 40); totop.classList.toggle('show', scrollY > 600); };
+addEventListener('scroll', onScroll); onScroll();
+totop.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+
+/* Mobile menu */
+const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+burger.addEventListener('click', () => { menu.classList.toggle('open'); burger.classList.toggle('x'); });
+
+/* Karan photo slots: hide the <img> if the file is not added yet, so the KC placeholder shows */
+document.querySelectorAll('.kphoto img').forEach(img => {
+  const fail = () => img.remove();
+  if (img.complete && img.naturalWidth === 0) fail(); else img.addEventListener('error', fail);
+});
+
+/* Hero slider */
+const slides = document.querySelectorAll('.slide'), dots = document.querySelectorAll('#dots button'), photos = document.querySelectorAll('.hp');
+if (slides.length) {
+  let cur = 0, timer;
+  const show = i => {
+    [slides, dots, photos].forEach(list => list[cur] && list[cur].classList.remove('active', 'on'));
+    cur = i;
+    slides[cur].classList.add('active'); dots[cur].classList.add('on'); photos[cur] && photos[cur].classList.add('active');
+  };
+  const auto = () => { clearInterval(timer); timer = setInterval(() => show((cur + 1) % slides.length), 6500); };
+  dots.forEach((d, i) => d.addEventListener('click', () => { show(i); auto(); }));
+  auto();
+}
+
+/* Tabs */
+document.querySelectorAll('.tab[data-tab]').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab[data-tab], .panel').forEach(el => el.classList.remove('on'));
+  t.classList.add('on'); document.getElementById(t.dataset.tab).classList.add('on');
+}));
+
+/* Gallery filters */
+document.querySelectorAll('.tab[data-filter]').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab[data-filter]').forEach(b => b.classList.remove('on')); t.classList.add('on');
+  const f = t.dataset.filter;
+  document.querySelectorAll('.g-item').forEach(g => g.classList.toggle('hide', f !== 'all' && g.dataset.cat !== f));
+}));
+
+/* Lightbox */
+const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+document.querySelectorAll('.g-item').forEach(g => g.addEventListener('click', () => {
+  const img = g.querySelector('img'); if (!img) return;
+  lbImg.src = img.src; lb.classList.add('open');
+}));
+lb.addEventListener('click', e => { if (e.target !== lbImg) lb.classList.remove('open'); });
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* Counters */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
+  const start = end > 1000 ? end - 120 : 0, t0 = performance.now(), dur = 1700;
+  const step = now => { const p = Math.min((now - t0) / dur, 1); el.textContent = Math.round(start + (end - start) * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); cio.unobserve(el);
+}), { threshold: .6 });
+document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+/* Forms (demo only — connect to email/backend before going live) */
+document.querySelectorAll('form.form').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault(); f.querySelector('.ok').hidden = false; f.reset();
+}));
