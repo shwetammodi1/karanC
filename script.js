@@ -16,7 +16,7 @@ document.body.insertAdjacentHTML('afterbegin', `
 <header class="header" id="header">
   <div class="topbar"><div class="container"><span>Dubai · London · India</span><span>Entrepreneur · Business Builder · Basmati Visionary</span></div></div>
   <div class="container nav">
-    <a href="index.html" class="brand" aria-label="Home"><span class="mono">KC</span><span>Karan A. Chanana<small>Portfolio</small></span></a>
+    <a href="index.html" class="brand" aria-label="Home"><span class="mono">KC</span><span>Karan A Chanana<small>Portfolio</small></span></a>
     <nav class="menu" id="menu">${navHTML}<a href="contact.html" class="btn btn-sm">Get in touch</a></nav>
     <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
@@ -26,7 +26,7 @@ document.body.insertAdjacentHTML('beforeend', `
 <footer class="footer">
   <div class="container f-grid">
     <div>
-      <a href="index.html" class="brand"><span class="mono">KC</span><span>Karan A. Chanana<small>Portfolio</small></span></a>
+      <a href="index.html" class="brand"><span class="mono">KC</span><span>Karan A Chanana<small>Portfolio</small></span></a>
       <p class="f-note">Fourth-generation business leader building global food brands rooted in Indian heritage.</p>
       <div class="social"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="X">X</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="YouTube">yt</a></div>
     </div>
@@ -36,7 +36,7 @@ document.body.insertAdjacentHTML('beforeend', `
       <form class="news-form" onsubmit="event.preventDefault();this.innerHTML='<span style=\\'padding:.8rem 1.1rem;color:#f1cf7a\\'>Thank you for subscribing.</span>'"><input type="email" placeholder="Your email" required><button>Join</button></form></div>
   </div>
   <div class="container f-bottom">
-    <span>© ${new Date().getFullYear()} Karan A. Chanana. All rights reserved.</span>
+    <span>© ${new Date().getFullYear()} Karan A Chanana. All rights reserved.</span>
     <span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="credits.html">Photo credits</a></span></div>
 </footer>
 <a href="#" class="totop" id="totop" aria-label="Back to top">↑</a>
@@ -52,7 +52,7 @@ totop.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, be
 const burger = document.getElementById('burger'), menu = document.getElementById('menu');
 burger.addEventListener('click', () => { menu.classList.toggle('open'); burger.classList.toggle('x'); });
 
-/* Karan photo slots: hide the <img> if the file is not added yet, so the KC placeholder shows */
+/* Karan photo slots: hide the <img> if the file is missing, so the KC placeholder shows */
 document.querySelectorAll('.kphoto img').forEach(img => {
   const fail = () => img.remove();
   if (img.complete && img.naturalWidth === 0) fail(); else img.addEventListener('error', fail);
