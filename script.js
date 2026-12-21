@@ -112,3 +112,15 @@ document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
 document.querySelectorAll('form.form').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault(); f.querySelector('.ok').hidden = false; f.reset();
 }));
+
+/* 3D tilt on hero portrait */
+const frame = document.querySelector('.hp-frame');
+if (frame && matchMedia('(hover:hover)').matches) {
+  const wrap = frame.parentElement;
+  wrap.addEventListener('mousemove', e => {
+    const r = wrap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    frame.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.02)`;
+  });
+  wrap.addEventListener('mouseleave', () => frame.style.transform = '');
+}
+/* Hero background: also auto-advance photos independently if slider absent */

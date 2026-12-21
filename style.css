@@ -442,3 +442,76 @@ img[src*="davos"]{object-position:40% 25%}
 @media (max-width:960px){.hero-portrait{width:min(380px,86%)}}
 .float-badge{background:rgba(8,30,22,.82);border-color:rgba(241,207,122,.25)}
 @media (max-width:960px){.slides{min-height:380px}.hero-inner{gap:2.5rem}}
+
+/* ===== HERO v3: photo slideshow + bigger portrait ===== */
+.hero-photos{z-index:0}
+.hero-photos::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(6,23,15,.94) 0%,rgba(8,30,22,.82) 45%,rgba(8,30,22,.55) 100%),
+  linear-gradient(0deg,rgba(6,23,15,.85),transparent 40%)}
+.hp{transition:opacity 1.6s ease,transform 9s ease}
+.hero-deco{z-index:1}
+.hero::after{z-index:1}
+.hero-inner{grid-template-columns:1fr 1fr;gap:3rem}
+.hero-portrait{max-width:560px;justify-self:end}
+.hp-frame{transition:transform .25s ease-out,box-shadow .4s;transform-style:preserve-3d}
+.hp-frame .kphoto img{transition:transform 1s ease}
+.hero-portrait:hover .hp-frame{box-shadow:0 50px 100px rgba(0,0,0,.55),0 0 0 1px rgba(241,207,122,.5)}
+.hero-portrait:hover .kphoto img{transform:scale(1.06)}
+.float-badge{transition:transform .3s,background .3s,border-color .3s}
+.float-badge:hover{animation-play-state:paused;transform:translateY(-6px) scale(1.05);border-color:var(--gold);background:rgba(8,30,22,.95)}
+@media (max-width:960px){.hero-portrait{justify-self:center;width:min(460px,90%)}}
+
+/* ===== hover effects ===== */
+.menu a:not(.btn){transition:color .25s}
+.menu a:not(.btn):hover{color:var(--gold2)}
+.brand .mono{transition:transform .5s}
+.brand:hover .mono{transform:rotate(360deg)}
+.stat{transition:transform .3s,border-color .3s}
+.stat:hover{transform:translateY(-6px)}
+.stat:hover b{filter:brightness(1.2)}
+.v-img img,.photo-img img,.t-card img,.panel-art,.visual .kphoto img{transition:transform 1s ease}
+.v-img:hover img,.photo-img:hover img,.t-card:hover img{transform:scale(1.07)}
+.panel:hover .panel-art{transform:scale(1.03)}
+.panel{overflow:hidden}
+.t-card{transition:transform .35s,box-shadow .35s}
+.t-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(12,42,32,.18)}
+.icard{position:relative;overflow:hidden}
+.icard::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--grad);transition:width .5s}
+.icard:hover::before{width:100%}
+.icard .ic{transition:transform .4s,background .4s}
+.icard:hover .ic{transform:rotate(-8deg) scale(1.12);background:var(--gold2)}
+.gen b{display:inline-block;transition:transform .4s}
+.gen:hover b{transform:scale(1.2)}
+.forum{transition:transform .4s,box-shadow .4s}
+.forum:hover{transform:translateY(-8px);box-shadow:0 35px 70px rgba(12,42,32,.2)}
+.forum .f-img img{transition:transform 1s}
+.forum:hover .f-img img{transform:scale(1.06)}
+.fcard{transition:transform .4s,box-shadow .4s}
+.fcard:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.g-item::after{content:"⤢";position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--green);display:grid;place-items:center;font-size:1.1rem;opacity:0;transform:scale(.6);transition:.35s;z-index:2}
+.g-item:hover::after{opacity:1;transform:none}
+.g-item{transition:box-shadow .4s}
+.g-item:hover{box-shadow:0 25px 50px rgba(12,42,32,.25)}
+.strip .ph img,.strip .kphoto img{transition:transform 1s}
+.strip>*:hover img{transform:scale(1.08)}
+.strip>*{transition:box-shadow .4s}
+.strip>*:hover{box-shadow:0 25px 50px rgba(12,42,32,.25)}
+.chips span{transition:background .3s,color .3s}
+.chips span:hover{background:var(--green);color:var(--gold2)}
+.press a b{transition:color .3s}
+.press a:hover b{color:var(--gold3)}
+.c-info div{transition:border-color .3s,transform .3s}
+.c-info div:hover{border-color:var(--gold);transform:translateX(6px)}
+.pillar{transition:padding-left .35s}
+.pillar:hover{padding-left:12px}
+.pillar b{transition:color .3s}.pillar:hover b{color:var(--gold3)}
+.mini-tl div::before{transition:transform .3s}
+.mini-tl div:hover::before{transform:scale(1.35)}
+.f-grid a{transition:color .25s,padding-left .25s}
+.f-grid a:not(.brand):hover{padding-left:6px}
+.totop:hover{transform:translateY(-4px)}
+.credit{transition:border-color .3s}.credit:hover{border-color:var(--gold)}
+.credit img{transition:transform .5s}.credit:hover img{transform:scale(1.05)}
+.cta{transition:transform .4s}.cta:hover{transform:scale(1.01)}
+.badge-card{transition:transform .4s}.visual:hover .badge-card{transform:translateY(-8px)}
+.visual:hover .kphoto img{transform:scale(1.04)}
