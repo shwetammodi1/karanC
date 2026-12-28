@@ -16,7 +16,7 @@ document.body.insertAdjacentHTML('afterbegin', `
 <header class="header" id="header">
   <div class="topbar"><div class="container"><span>Dubai · London · India</span><span>Entrepreneur · Business Builder · Basmati Visionary</span></div></div>
   <div class="container nav">
-    <a href="index.html" class="brand" aria-label="Home"><span class="mono">KC</span><span>Karan A Chanana<small>Portfolio</small></span></a>
+    <a href="index.html" class="brand" aria-label="Home"><span class="mono">KC</span><span>Karan A Chanana</span></a>
     <nav class="menu" id="menu">${navHTML}<a href="contact.html" class="btn btn-sm">Get in touch</a></nav>
     <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
@@ -26,7 +26,7 @@ document.body.insertAdjacentHTML('beforeend', `
 <footer class="footer">
   <div class="container f-grid">
     <div>
-      <a href="index.html" class="brand"><span class="mono">KC</span><span>Karan A Chanana<small>Portfolio</small></span></a>
+      <a href="index.html" class="brand"><span class="mono">KC</span><span>Karan A Chanana</span></a>
       <p class="f-note">Fourth-generation business leader building global food brands rooted in Indian heritage.</p>
       <div class="social"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="X">X</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="YouTube">yt</a></div>
     </div>
