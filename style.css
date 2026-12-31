@@ -625,3 +625,6 @@ cite{color:var(--gold2)}
 .hero:hover .hero-light{opacity:1}
 @media (hover:none){.hero-light{display:none}.strip img,.g-item>img,.v-img img,.t-card img,.fcard img,.card-art,.panel-art{filter:none}}
 .spot.reveal,.tilt.reveal{transition:opacity .9s,transform .9s}
+/* cleaner slide change: old slide leaves first, new one follows */
+.slide{transition:opacity .35s ease,transform .35s ease}
+.slide.active{transition:opacity .8s ease .35s,transform .8s ease .35s}
