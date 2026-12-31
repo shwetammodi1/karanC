@@ -14,7 +14,7 @@ const navHTML = links.map(([h, t, k]) => `<a href="${h}" class="${k === page ? '
 
 document.body.insertAdjacentHTML('afterbegin', `
 <header class="header" id="header">
-  <div class="topbar"><div class="container"><span>Dubai · London · India</span><span>Entrepreneur · Business Builder · Basmati Visionary</span></div></div>
+  <div class="topbar"><div class="container"><span>Dubai · London · New York · Singapore</span><span>Entrepreneur · Industry Builder · Emerging Markets</span></div></div>
   <div class="container nav">
     <a href="index.html" class="brand" aria-label="Home"><span class="mono">KC</span><span>Karan A Chanana</span></a>
     <nav class="menu" id="menu">${navHTML}<a href="contact.html" class="btn btn-sm">Get in touch</a></nav>
@@ -27,12 +27,12 @@ document.body.insertAdjacentHTML('beforeend', `
   <div class="container f-grid">
     <div>
       <a href="index.html" class="brand"><span class="mono">KC</span><span>Karan A Chanana</span></a>
-      <p class="f-note">Fourth-generation business leader building global food brands rooted in Indian heritage.</p>
+      <p class="f-note">Building scaled distribution and organised industries out of emerging-market businesses.</p>
       <div class="social"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="X">X</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="YouTube">yt</a></div>
     </div>
     <div><h5>Explore</h5><a href="about.html">About</a><a href="ventures.html">Ventures</a><a href="journey.html">Journey</a><a href="vision.html">Vision</a></div>
     <div><h5>Discover</h5><a href="gallery.html">Gallery</a><a href="media.html">Media</a><a href="forums.html">Global Forums</a><a href="contact.html">Contact</a></div>
-    <div><h5>Stay updated</h5><p class="f-note" style="margin:0 0 .6rem">Occasional notes on business, food and growth.</p>
+    <div><h5>Stay updated</h5><p class="f-note" style="margin:0 0 .6rem">Occasional notes on emerging markets, distribution and growth.</p>
       <form class="news-form" onsubmit="event.preventDefault();this.innerHTML='<span style=\\'padding:.8rem 1.1rem;color:#f1cf7a\\'>Thank you for subscribing.</span>'"><input type="email" placeholder="Your email" required><button>Join</button></form></div>
   </div>
   <div class="container f-bottom">
