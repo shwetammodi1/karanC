@@ -95,7 +95,7 @@ lb.addEventListener('click', e => { if (e.target !== lbImg) lb.classList.remove(
 addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
 /* Reveal on scroll */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add('in'); io.unobserve(t); setTimeout(() => t.classList.remove('reveal', 'in'), 1000); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 /* Counters */
@@ -124,3 +124,38 @@ if (frame && matchMedia('(hover:hover)').matches) {
   wrap.addEventListener('mouseleave', () => frame.style.transform = '');
 }
 /* Hero background: also auto-advance photos independently if slider absent */
+
+/* ===== Hover v2: spotlight, tilt, magnetic buttons, hero light ===== */
+if (matchMedia('(hover:hover)').matches) {
+  document.querySelectorAll('.step,.hub,.icard,.card,.gen:not(.hl),.regions div,.press a,.forum,.c-info div,.pillar').forEach(el => {
+    el.classList.add('spot');
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+  document.querySelectorAll('.v-img,.fcard,.visual>.kphoto:not(.small)').forEach(el => {
+    el.classList.add('tilt');
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(1000px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px)`;
+    });
+    el.addEventListener('mouseleave', () => el.style.transform = '');
+  });
+  document.querySelectorAll('.btn').forEach(b => {
+    b.addEventListener('mousemove', e => {
+      const r = b.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+      b.style.transform = `translate(${x * .18}px,${y * .3 - 2}px)`;
+    });
+    b.addEventListener('mouseleave', () => b.style.transform = '');
+  });
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const light = document.createElement('span'); light.className = 'hero-light'; hero.appendChild(light);
+    hero.addEventListener('mousemove', e => {
+      const r = hero.getBoundingClientRect();
+      light.style.transform = `translate(${e.clientX - r.left}px,${e.clientY - r.top}px)`;
+    });
+  }
+}

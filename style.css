@@ -564,3 +564,64 @@ cite{color:var(--gold2)}
 @media (max-width:960px){.hero-inner{grid-template-columns:1fr}.hero-portrait{justify-self:center}}
 @media (max-width:520px){.slides{min-height:560px}.slide h1{font-size:2.6rem}.lead{font-size:1.05rem}.cities{gap:.6rem 1.2rem;font-size:.7rem}.globe{width:120vw;height:120vw;bottom:-40vw}}
 @media (max-width:960px){.hero-inner{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== HOVER v2: premium interactions ===== */
+@property --sa{syntax:'<number>';inherits:false;initial-value:0}
+.spot{--mx:50%;--my:50%;background-image:radial-gradient(420px circle at var(--mx) var(--my),rgba(200,164,92,calc(var(--sa)*.18)),transparent 45%);transition:--sa .4s,transform .4s,box-shadow .4s,border-color .4s,background-color .4s}
+.spot:hover{--sa:1}
+.dark .spot,.footprint .spot,.photo-bg .spot{background-image:radial-gradient(380px circle at var(--mx) var(--my),rgba(232,207,152,calc(var(--sa)*.16)),transparent 45%)}
+/* playbook steps invert */
+.step:hover{background-color:var(--green)!important;border-color:var(--green);box-shadow:0 30px 60px rgba(10,24,48,.28)}
+.step h4,.step p{transition:color .4s}
+.step:hover h4{color:#fff}.step:hover p{color:#c0cadb}
+.step::before{transition:transform .5s}
+.step:hover::before{transform:translateX(6px)}
+/* hubs */
+.hub{position:relative;overflow:hidden}
+.hub::after{content:"";position:absolute;left:1.5rem;right:1.5rem;top:0;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.hub:hover::after{transform:scaleX(1)}
+.hub b{transition:color .3s}.hub:hover b{color:var(--gold2)}
+/* article cards */
+.card{border:1px solid transparent}
+.card:hover{border-color:rgba(200,164,92,.45)}
+.card-media{position:relative}
+.card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,24,48,.55),transparent 60%);opacity:0;transition:opacity .5s}
+.card:hover .card-media::after{opacity:1}
+.card h4{transition:color .3s}.card:hover h4{color:var(--gold3)}
+.card .link{transition:gap .3s,color .3s}
+.card:hover .link{gap:.8rem}
+/* photos: muted → full colour */
+.strip img,.g-item>img,.v-img img,.t-card img,.fcard img,.card-art,.panel-art{filter:saturate(.8) brightness(.94);transition:filter .6s,transform 1s}
+.strip>*:hover img,.g-item:hover>img,.v-img:hover img,.t-card:hover img,.fcard:hover img,.card:hover .card-art,.panel:hover .panel-art{filter:none}
+/* tilt targets */
+.tilt{transform-style:preserve-3d;will-change:transform;transition:transform .35s ease-out,box-shadow .4s}
+.v-img.tilt:hover{box-shadow:0 40px 80px rgba(10,24,48,.3)}
+/* buttons */
+.btn{transition:transform .25s ease-out,box-shadow .3s,background .3s}
+.btn:hover{box-shadow:0 14px 34px rgba(200,164,92,.45),0 0 0 4px rgba(200,164,92,.15)}
+.btn.ghost:hover{border-color:var(--gold2);color:var(--gold2);box-shadow:0 0 0 4px rgba(232,207,152,.08)}
+.tab{transition:background .3s,color .3s,border-color .3s,transform .3s}
+.tab:not(.on):hover{border-color:var(--gold);color:var(--gold3);transform:translateY(-2px)}
+/* stats + timeline + misc */
+.stat{position:relative}
+.stat::after{content:"";position:absolute;left:1.3rem;bottom:-10px;height:2px;width:0;background:var(--grad);transition:width .5s}
+.stat:hover::after{width:60%}
+.mini-tl div{cursor:default}
+.mini-tl b{transition:color .3s}.mini-tl div:hover b{color:var(--gold3)}
+.mini-tl div:hover::before{box-shadow:0 0 0 5px var(--cream),0 0 0 10px rgba(200,164,92,.25)}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-track span{transition:color .3s}.mq-track span:hover{color:#fff}
+.social a{transition:transform .35s,background .3s,color .3s,border-color .3s}
+.social a:hover{transform:translateY(-4px) rotate(-8deg)}
+.regions div{transition:transform .35s,border-color .35s}
+.regions div:hover{transform:translateY(-6px);border-color:var(--gold)}
+.press a:hover{box-shadow:0 18px 40px rgba(10,24,48,.1)}
+.cities span{transition:color .3s;cursor:default}.cities span:hover{color:var(--gold2)}
+.cities span::before{transition:transform .3s,box-shadow .3s}
+.cities span:hover::before{transform:scale(1.6);box-shadow:0 0 0 4px rgba(200,164,92,.2)}
+.f-grid a:not(.brand){position:relative}
+/* hero cursor light */
+.hero-light{position:absolute;z-index:1;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(232,207,152,.16),transparent 62%);opacity:0;transition:opacity .6s;left:0;top:0}
+.hero:hover .hero-light{opacity:1}
+@media (hover:none){.hero-light{display:none}.strip img,.g-item>img,.v-img img,.t-card img,.fcard img,.card-art,.panel-art{filter:none}}
+.spot.reveal,.tilt.reveal{transition:opacity .9s,transform .9s}
