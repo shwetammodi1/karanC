@@ -1,3 +1,7 @@
+/* Fill these in before going live. Anything left empty is not shown. */
+const FORM_ENDPOINT = ''; // address of the form service that emails the client
+const SOCIAL = { LinkedIn: '', X: '', Instagram: '', YouTube: '' };
+
 /* Shared header + footer (one place to edit for every page) */
 const page = document.body.dataset.page || '';
 const links = [
@@ -18,7 +22,7 @@ document.body.insertAdjacentHTML('afterbegin', `
   <div class="container nav">
     <a href="index.html" class="brand" aria-label="Home"><span class="mono">KC</span><span>Karan A Chanana</span></a>
     <nav class="menu" id="menu">${navHTML}<a href="contact.html" class="btn btn-sm">Get in touch</a></nav>
-    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>`);
 
@@ -28,16 +32,15 @@ document.body.insertAdjacentHTML('beforeend', `
     <div>
       <a href="index.html" class="brand"><span class="mono">KC</span><span>Karan A Chanana</span></a>
       <p class="f-note">Building scaled distribution and organised industries out of emerging-market businesses.</p>
-      <div class="social"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="X">X</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="YouTube">yt</a></div>
+      <div class="social">${Object.entries(SOCIAL).filter(([, u]) => u).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${{ LinkedIn: 'in', X: 'X', Instagram: 'ig', YouTube: 'yt' }[n]}</a>`).join('')}</div>
     </div>
     <div><h5>Explore</h5><a href="about.html">About</a><a href="ventures.html">Ventures</a><a href="journey.html">Journey</a><a href="vision.html">Vision</a></div>
     <div><h5>Discover</h5><a href="gallery.html">Gallery</a><a href="media.html">Media</a><a href="forums.html">Global Forums</a><a href="contact.html">Contact</a></div>
-    <div><h5>Stay updated</h5><p class="f-note" style="margin:0 0 .6rem">Occasional notes on emerging markets, distribution and growth.</p>
-      <form class="news-form" onsubmit="event.preventDefault();this.innerHTML='<span style=\\'padding:.8rem 1.1rem;color:#f1cf7a\\'>Thank you for subscribing.</span>'"><input type="email" placeholder="Your email" required><button>Join</button></form></div>
+    <div><h5>Based in</h5><p class="f-note" style="margin:0">Dubai and London</p></div>
   </div>
   <div class="container f-bottom">
     <span>© ${new Date().getFullYear()} Karan A Chanana. All rights reserved.</span>
-    <span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="credits.html">Photo credits</a></span></div>
+    <span><a href="credits.html">Photo credits</a></span></div>
 </footer>
 <a href="#" class="totop" id="totop" aria-label="Back to top">↑</a>
 <div class="lightbox" id="lightbox"><button aria-label="Close">×</button><img alt=""></div>`);
@@ -50,7 +53,13 @@ totop.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, be
 
 /* Mobile menu */
 const burger = document.getElementById('burger'), menu = document.getElementById('menu');
-burger.addEventListener('click', () => { menu.classList.toggle('open'); burger.classList.toggle('x'); });
+const setMenu = open => {
+  menu.classList.toggle('open', open); burger.classList.toggle('x', open); document.body.classList.toggle('menu-open', open);
+  burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+};
+burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
+matchMedia('(min-width:1021px)').addEventListener('change', () => setMenu(false));
 
 /* Karan photo slots: hide the <img> if the file is missing, so the KC placeholder shows */
 document.querySelectorAll('.kphoto img').forEach(img => {
@@ -108,9 +117,18 @@ const cio = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .6 });
 document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
 
-/* Forms (demo only — connect to email/backend before going live) */
-document.querySelectorAll('form.form').forEach(f => f.addEventListener('submit', e => {
-  e.preventDefault(); f.querySelector('.ok').hidden = false; f.reset();
+/* Contact form: only says "sent" when the message really was sent */
+document.querySelectorAll('form.form').forEach(f => f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const note = f.querySelector('.ok'), say = (t, ok) => { note.textContent = t; note.classList.toggle('err', !ok); note.hidden = false; };
+  if (!FORM_ENDPOINT) return say('This form is not connected yet, so your message was not sent.');
+  const b = f.querySelector('button'); b.disabled = true;
+  try {
+    const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+    if (!res.ok) throw 0;
+    f.reset(); say('Thank you. Your message has been sent.', true);
+  } catch { say('Your message could not be sent. Please try again.'); }
+  b.disabled = false;
 }));
 
 /* 3D tilt on hero portrait */

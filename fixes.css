@@ -1,0 +1,84 @@
+/* ==========================================================
+   Fixes only. Loaded after style.css. Theme, colours, fonts
+   and wording stay as they are.
+   ========================================================== */
+
+/* 1. Nothing sits on a face ------------------------------- */
+/* Label card on portraits: lower corner, over the jacket */
+.visual .badge-card{top:auto;bottom:28px;left:-20px}
+/* Home portrait, desktop: badges stay on the lower half */
+.fb1{top:auto;bottom:34%;left:-44px}
+.fb2{top:auto;bottom:20%;right:-24px}
+.fb3{bottom:6%;left:-24px}
+
+@media (max-width:960px){
+  /* Home: photo first, badges in a tidy row under it */
+  .hero-inner{padding:100px 0 56px;gap:1.75rem}
+  .hero-portrait{order:-1;width:min(420px,100%);max-width:none;justify-self:center}
+  .hp-frame{width:min(320px,82%);margin:0 auto}
+  .hero-portrait{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero-portrait .hp-frame,.hero-portrait .fb3{grid-column:1/-1}
+  .hero-portrait .hp-frame{margin-bottom:8px}
+  .float-badge,.fb1,.fb2,.fb3{position:static;animation:none;padding:.7rem .9rem;gap:.65rem;justify-content:center}
+  .scroll-cue{display:none}
+
+  /* Inside portraits: label and small photo go below the big photo */
+  .visual{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+  .visual>.kphoto:not(.small){grid-column:1/-1}
+  .visual .badge-card{position:static;order:2;box-shadow:none;border:1px solid var(--line);padding:1rem 1.2rem}
+  .visual .kphoto.small{position:relative;inset:auto;right:auto;bottom:auto;order:3;width:112px;border:0;box-shadow:none}
+}
+
+/* 2. Hero text: height follows the text, no empty gap ------ */
+.slides{display:grid;min-height:0}
+.slide{position:relative;inset:auto;grid-area:1/1}
+.slide:not(.active){visibility:hidden;transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
+@media (max-width:960px){.hero{min-height:0}.slides{min-height:0}}
+@supports (height:100svh){@media (min-width:961px){.hero{min-height:100svh}}}
+
+/* 3. Small phones ----------------------------------------- */
+.f-grid>*,.split>*,.contact>*,.venture>*{min-width:0}
+.news-form{max-width:100%}
+.news-form button{flex:none}
+@media (max-width:520px){
+  .slide h1{font-size:clamp(2.1rem,10.5vw,2.6rem)}
+  .page-hero{min-height:0;padding:130px 0 48px}
+  .page-hero h1{font-size:clamp(2.1rem,10.5vw,2.6rem)}
+  .section{padding:64px 0}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .eyebrow{letter-spacing:.14em}
+  .totop{width:44px;height:44px;right:14px;bottom:14px}
+}
+
+/* 4. Phone menu ------------------------------------------- */
+@media (max-width:1020px){
+  .menu{visibility:hidden;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow:auto;gap:0;padding:1rem 4% 1.75rem;transition:transform .4s,visibility 0s .4s;align-items:stretch}
+  .menu.open{visibility:visible;transition:transform .4s}
+  .menu a:not(.btn){padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .menu a:not(.btn)::after{display:none}
+  .menu .btn{margin-top:1.25rem;justify-content:center;padding:.9rem}
+  .burger{padding:12px;margin-right:-12px}
+  body.menu-open{overflow:hidden}
+  body.menu-open .header{background:var(--green)}
+}
+
+/* 5. Easier to tap, visible focus ------------------------- */
+.dots button{height:32px;background:none;position:relative}
+.dots button::before{content:"";position:absolute;left:0;right:0;top:14px;height:4px;border-radius:4px;background:rgba(255,255,255,.35)}
+.dots button.on{background:none}.dots button.on::before{background:var(--gold)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* 6. Forums header and single label cards ----------------- */
+@media (max-width:960px){
+  .visual:not(:has(.small)) .badge-card{grid-column:1/-1}
+  /* Forums header: the panel photo put his face behind the menu */
+  body[data-page="forums"] .page-hero{background-image:url(images/global/london-thames.jpg)!important;background-position:60% 50%!important}
+}
+
+/* 7. Small finish ----------------------------------------- */
+.form .btn{justify-content:center}
+.form .ok.err{color:#b3261e}
+.footer .brand{display:inline-flex}
+
+/* 8. Forums stats: long place names fit at 320px ---------- */
+@media (max-width:360px){.stat span{font-size:.72rem;letter-spacing:.04em}}

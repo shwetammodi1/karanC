@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="fixes.css?v=1">
 </head>
 <body data-page="contact">
 
@@ -26,18 +27,17 @@
       <h2>Get in touch</h2>
       <p>Please share a few details about your request so it reaches the right person.</p>
       <div class="c-info">
-        <div><i>✉</i><span><small>Email</small>hello@example.com</span></div>
-        <div><i>☎</i><span><small>Phone</small>+00 000 000 0000</span></div>
+        <!-- Add the real email and phone here when the client supplies them -->
         <div><i>📍</i><span><small>Offices</small>Dubai · London</span></div>
       </div>
     </div>
     <form class="form reveal">
-      <div class="two"><input type="text" placeholder="Full name" required><input type="text" placeholder="Company"></div>
-      <div class="two"><input type="email" placeholder="Email address" required><input type="tel" placeholder="Phone"></div>
-      <select required><option value="">Purpose of enquiry</option><option>Business partnership</option><option>Investment</option><option>Media / interview</option><option>Speaking invitation</option><option>Other</option></select>
-      <textarea rows="5" placeholder="Your message" required></textarea>
+      <div class="two"><input type="text" name="name" placeholder="Full name" aria-label="Full name" required><input type="text" name="company" placeholder="Company" aria-label="Company"></div>
+      <div class="two"><input type="email" name="email" placeholder="Email address" aria-label="Email address" required><input type="tel" name="phone" placeholder="Phone" aria-label="Phone"></div>
+      <select name="purpose" aria-label="Purpose of enquiry" required><option value="">Purpose of enquiry</option><option>Business partnership</option><option>Investment</option><option>Media / interview</option><option>Speaking invitation</option><option>Other</option></select>
+      <textarea rows="5" name="message" placeholder="Your message" aria-label="Your message" required></textarea>
       <button class="btn" type="submit">Send message →</button>
-      <p class="ok" hidden>Thank you — your message has been noted.</p>
+      <p class="ok" role="status" hidden></p>
     </form>
   </div>
 </section>
@@ -54,6 +54,6 @@
   </div>
 </section>
 
-<script src="script.js?v=10"></script>
+<script src="script.js?v=11"></script>
 </body>
 </html>
